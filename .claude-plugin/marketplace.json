@@ -1,0 +1,18 @@
+{
+  "name": "kim2091",
+  "owner": {
+    "name": "Kim2091",
+    "url": "https://github.com/Kim2091"
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": "./plugins/forge",
+      "description": "Two-stage build pipeline: one model researches and plans, another implements, with an approval gate between them.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Kim2091"
+      }
+    }
+  ]
+}

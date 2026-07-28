@@ -1,0 +1,13 @@
+{
+  "name": "forge",
+  "displayName": "forge",
+  "version": "1.0.0",
+  "description": "Two-stage build pipeline that splits planning from implementation across models. One model researches the codebase and writes an implementation plan; after you approve it, another executes that plan in a subagent and the result is verified.",
+  "author": {
+    "name": "Kim2091",
+    "url": "https://github.com/Kim2091"
+  },
+  "repository": "https://github.com/Kim2091/forge-marketplace",
+  "license": "MIT",
+  "keywords": ["planning", "workflow", "subagents", "code-generation"]
+}
