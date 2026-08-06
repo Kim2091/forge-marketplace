@@ -1,3 +1,25 @@
+# Kim2091's Claude Code skills
+
+Two skills, one marketplace.
+
+| Skill | What it's for |
+|---|---|
+| [**forge**](#forge) | Splitting planning from implementation across two models, with an approval gate between them. |
+| [**rigor**](#rigor) | Forcing one task to be answered with evidence instead of plausible guesses. |
+
+## Install
+
+```
+/plugin marketplace add Kim2091/forge-marketplace
+/plugin install forge@kim2091
+/plugin install rigor@kim2091
+/reload-plugins
+```
+
+Install either one on its own — they're independent and share nothing.
+
+---
+
 # forge
 
 A Claude Code skill that splits planning from implementation across two models.
@@ -6,15 +28,7 @@ One model researches the codebase and writes an implementation plan to disk. You
 
 The plan lives in a file rather than in the conversation, so it moves between agents without being retyped — and so you can edit it directly instead of relaying corrections in prose.
 
-## Install
-
-```
-/plugin marketplace add Kim2091/forge-marketplace
-/plugin install forge@kim2091
-/reload-plugins
-```
-
-Then:
+Invoke it as:
 
 ```
 /forge:forge <task>
@@ -57,14 +71,56 @@ One gotcha if you do edit it: the research and implement stages deliberately **o
 
 The pipeline degrades gracefully to a single model. You lose the second opinion, not the plan.
 
+---
+
+# rigor
+
+A Claude Code skill that makes one task get answered with evidence instead of with a confident guess.
+
+Telling a model to "think harder" does approximately nothing. This skill instead names the specific habits that separate a verified answer from a plausible one, as rules the model has to follow — most of them written down after watching a debugging session burn rounds on a theory that a single log file would have killed immediately.
+
+Invoke it as:
+
+```
+/rigor:rigor <task>
+```
+
+Or bare `/rigor:rigor` to apply it to whatever you're already discussing.
+
+## What it actually enforces
+
+- **Evidence before theory.** Read the dump, the log, the config, the build hash *before* forming a hypothesis, not after the first one fails. Phrases like "this is likely because" and "presumably" are banned for anything a tool call could check.
+- **Confirm what's actually running.** Which binary, which branch, which config — established before any diagnosis. A perfect diagnosis of the wrong artifact is worthless.
+- **Three search angles before declaring absence.** One grep is a sample, not a survey. An empty result is information about your search terms, not about the codebase.
+- **A mandatory adversarial self-check.** Before concluding, state the strongest competing explanation and go get the evidence that separates it from yours. "My theory fits the data" isn't the test; what the theory *excludes* is.
+- **No premature completion.** "It compiles" isn't done. Anything untested ships with an explicit UNTESTED label and the exact step needed to verify it.
+- **Honest confidence labels.** Every claim in the final answer is either CONFIRMED — directly observed, cited to `file:line` or command output — or PLAUSIBLE, with the observation that would confirm it. Presenting inference as observation is the failure mode the whole skill exists to prevent.
+
+## When to reach for it
+
+When being wrong is more expensive than being slow: root-cause hunts, regressions that resist the obvious fix, research questions you intend to act on, any answer you're about to build something on top of.
+
+It is deliberately not automatic. The frontmatter sets `disable-model-invocation: true`, so it only ever loads when you ask for it — the thoroughness costs tokens and latency, and that's a trade you should be making on purpose. Delete that line if you'd rather Claude reach for it on its own.
+
+It pairs naturally with forge: `/rigor:rigor` to establish what's actually wrong, then `/forge:forge` to build the fix.
+
+---
+
 ## Install without the plugin system
 
-It's one file with no dependencies. Copy `plugins/forge/skills/forge/SKILL.md` to either:
+Each skill is a single file with no dependencies. Copy either one to:
 
-- `~/.claude/skills/forge/SKILL.md` — available in every project, invoked as `/forge`
-- `<repo>/.claude/skills/forge/SKILL.md` — committed to a project, available to anyone who clones it
+- `~/.claude/skills/<name>/SKILL.md` — available in every project, invoked as `/forge` or `/rigor`
+- `<repo>/.claude/skills/<name>/SKILL.md` — committed to a project, available to anyone who clones it
 
-Both keep the shorter `/forge` name, since the `plugin:skill` namespacing only applies to plugin installs.
+Source paths in this repo:
+
+```
+plugins/forge/skills/forge/SKILL.md
+plugins/rigor/skills/rigor/SKILL.md
+```
+
+Both keep the shorter one-word name that way, since the `plugin:skill` namespacing only applies to plugin installs.
 
 ## License
 

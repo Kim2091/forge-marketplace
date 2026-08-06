@@ -1,0 +1,13 @@
+{
+  "name": "rigor",
+  "displayName": "rigor",
+  "version": "1.0.0",
+  "description": "Forces maximum-depth research and verification discipline on one task. Evidence before theory, three search angles before declaring absence, a mandatory adversarial self-check, and every claim labeled CONFIRMED or PLAUSIBLE.",
+  "author": {
+    "name": "Kim2091",
+    "url": "https://github.com/Kim2091"
+  },
+  "repository": "https://github.com/Kim2091/forge-marketplace",
+  "license": "MIT",
+  "keywords": ["research", "debugging", "verification", "critical-thinking"]
+}

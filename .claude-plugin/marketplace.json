@@ -13,6 +13,15 @@
       "author": {
         "name": "Kim2091"
       }
+    },
+    {
+      "name": "rigor",
+      "source": "./plugins/rigor",
+      "description": "Forces maximum-depth research and verification discipline on one task: evidence before theory, a mandatory adversarial self-check, and every claim labeled CONFIRMED or PLAUSIBLE.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Kim2091"
+      }
     }
   ]
 }
